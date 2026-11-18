@@ -8,7 +8,9 @@ if ! git -C "$REPO_PATH" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 	exit 1
 fi
 
-OUTPUT_FILE="repo_line_growth.csv"
+git -C "$REPO_PATH" pull
+
+OUTPUT_FILE="$REPO_PATH""repo_line_growth.csv"
 
 # Variabile per memorizzare da dove riprendere
 resume_from=""
